@@ -11,18 +11,17 @@ import {
   Alert,
 } from "react-native";
 import { useRouter } from "expo-router";
-import { useUser } from "@/app/Context/UserContext"; // ✅ import your UserContext
+import { useUser } from "@/app/Context/UserContext";
 
 const { width } = Dimensions.get("window");
+const isLargeScreen = width > 800; // for desktops/laptops
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { user, loading, logout } = useUser();
 
-  // Wait for loading
   if (loading) return null;
 
-  // Redirect if user not found
   if (!user) {
     router.replace("/login");
     return null;
@@ -45,7 +44,7 @@ export default function ProfileScreen() {
       style={styles.container}
       contentContainerStyle={{ alignItems: "center", paddingBottom: 50 }}
     >
-      <View style={styles.headerContainer}>
+      <View style={styles.card}>
         <TouchableOpacity style={styles.back} onPress={() => router.back()}>
           <Text style={styles.backText}>← Back</Text>
         </TouchableOpacity>
@@ -54,9 +53,11 @@ export default function ProfileScreen() {
           source={{
             uri: "https://cdn-icons-png.flaticon.com/512/147/147144.png",
           }}
-          style={styles.avatar}
+          style={[styles.avatar, isLargeScreen && { width: 130, height: 130 }]}
         />
-        <Text style={styles.email}>{user.email}</Text>
+        <Text style={[styles.email, isLargeScreen && { fontSize: 17 }]}>
+          {user.email}
+        </Text>
       </View>
 
       {/* Buttons */}
@@ -67,12 +68,14 @@ export default function ProfileScreen() {
         >
           <Text style={styles.buttonText}>🏪 My Shops</Text>
         </TouchableOpacity>
+
         <TouchableOpacity
           style={styles.button}
           onPress={() => router.push("../ItemListPage/CartListPages")}
         >
           <Text style={styles.buttonText}>🛒 View Cart</Text>
         </TouchableOpacity>
+
         <TouchableOpacity
           style={styles.button}
           onPress={() => router.push("../OrderPage/OrderPage")}
@@ -81,7 +84,6 @@ export default function ProfileScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Logout */}
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
         <Text style={styles.logoutText}>🚪 Logout</Text>
       </TouchableOpacity>
@@ -94,13 +96,14 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f8f9fa",
   },
-  headerContainer: {
+  card: {
     marginTop: 60,
     alignItems: "center",
     backgroundColor: "#fff",
-    padding: 20,
+    padding: 25,
     borderRadius: 20,
-    width: width * 0.9,
+    width: "90%",
+    maxWidth: 500, // ✅ keeps layout narrow on large screens
     shadowColor: "#000",
     shadowOpacity: 0.08,
     shadowRadius: 6,
@@ -113,11 +116,6 @@ const styles = StyleSheet.create({
     borderRadius: 60,
     marginBottom: 15,
   },
-  name: {
-    fontSize: 22,
-    fontWeight: "700",
-    color: "#212529",
-  },
   email: {
     fontSize: 15,
     color: "#6c757d",
@@ -125,7 +123,8 @@ const styles = StyleSheet.create({
   },
   buttonsContainer: {
     marginTop: 30,
-    width: width * 0.9,
+    width: "90%",
+    maxWidth: 500, // ✅ limits button area width
   },
   button: {
     backgroundColor: "#ffffff",
@@ -147,8 +146,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   logoutButton: {
-    marginTop: 50,
-    width: width * 0.9,
+    marginTop: 80,
+    width: "90%",
+    maxWidth: 500,
     backgroundColor: "#dc3545",
     paddingVertical: 15,
     borderRadius: 12,
@@ -165,10 +165,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   back: {
-    marginTop: 0,
     alignSelf: "flex-start",
-    paddingLeft: 20,
+    paddingLeft: 10,
     marginBottom: 10,
   },
-  backText: { color: "#007BFF", fontSize: 16 },
+  backText: {
+    color: "#007BFF",
+    fontSize: 16,
+  },
 });
