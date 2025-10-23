@@ -20,16 +20,9 @@ function AppStack() {
       <OrderProvider>
         <ShopProvider userId={user?.id ?? 0}>
           <Stack screenOptions={{ headerShown: false }}>
-            {user ? (
-              <>
-                <Stack.Screen name="ItemListPage" />
-              </>
-            ) : (
-              <>
-                <Stack.Screen name="login" />
-                <Stack.Screen name="register" />
-              </>
-            )}
+              <Stack.Screen name="login" />
+              <Stack.Screen name="register" />
+              <Stack.Screen name="ItemListPage" />
           </Stack>
           <StatusBar style="auto" />
         </ShopProvider>

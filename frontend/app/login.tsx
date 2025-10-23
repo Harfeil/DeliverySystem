@@ -22,6 +22,7 @@ const LoginScreen: React.FC = () => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const router = useRouter();
+  const {user} = useUser();
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -43,6 +44,10 @@ const LoginScreen: React.FC = () => {
       }
     }
   };
+
+  if(user){
+    router.replace("/pages/ItemListPage/ItemListPage");
+  }
 
   return (
     <KeyboardAvoidingView

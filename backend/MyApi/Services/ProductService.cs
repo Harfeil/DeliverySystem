@@ -15,6 +15,7 @@ namespace MyApi.Services
             _context = context;
         }
 
+
         public async Task<IEnumerable<Product>> GetAllProductsAsync()
         {
             return await _context.Products.ToListAsync();

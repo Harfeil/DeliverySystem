@@ -16,6 +16,7 @@ namespace MyApi.Services
             _logger = logger;
         }
 
+
         public User Register(string email, string password)
         {
             try
